@@ -1,7 +1,9 @@
 import { addProdutos } from "@/src/services/usuarioServices";
+import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+
 
 export default function Electronicos() {
   const router = useRouter();
@@ -33,6 +35,7 @@ export default function Electronicos() {
           <Text style={styles.textoslogan}>Adicione seus produtos</Text>
         </View>
         <View style={styles.forms}>
+          <Ionicons name="person-circle-outline" size={100} color="#fff" style={{ alignItems: "center", textAlign: "center" }} />
           <View>
             <Text style={styles.label}>Produtos</Text>
             <TextInput
@@ -95,7 +98,7 @@ const styles = StyleSheet.create({
   },
   forms: {
     flex: 1,
-    marginTop: 100,
+    marginTop: 50,
     margin: 10,
   },
   label: {
@@ -113,6 +116,7 @@ const styles = StyleSheet.create({
     backgroundColor: "gray",
     fontSize: 18,
     color: "#fff",
+    fontStyle: "italic"
   },
   btnBotao: {
     backgroundColor: "#fff",

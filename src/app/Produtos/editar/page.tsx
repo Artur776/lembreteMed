@@ -1,8 +1,9 @@
 import { db } from "@/src/firebase/firebaseConfig";
+import { Ionicons } from "@expo/vector-icons";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { doc, updateDoc } from "firebase/firestore";
 import { useState } from "react";
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 export default function Editar() {
   const { id, produto: produtoParam, unitario: unitarioParam, total: totalParam } = useLocalSearchParams();
@@ -34,26 +35,79 @@ export default function Editar() {
   }
 
   return (
-    <View style={styles.container}>
-      <Text>Produto:</Text>
-      <TextInput style={styles.input} value={produto} onChangeText={setProduto} />
+    <ScrollView style={{ flex: 1, backgroundColor: "green" }}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={styles.textheader}>Editar dados</Text>
+        </View>
+        <View style={styles.forms}>
+          <Ionicons name="create-outline" size={50} color="#fff" style={{ textAlign: "center" }} />
+          <Text style={styles.label}>Produto:</Text>
+          <TextInput style={styles.input}
+            placeholderTextColor="#fff" value={produto} onChangeText={setProduto} />
 
-      <Text>Unitário:</Text>
-      <TextInput style={styles.input} value={unitario} onChangeText={setUnitario} />
+          <Text style={styles.label}>Unitário:</Text>
+          <TextInput style={styles.input} value={unitario} onChangeText={setUnitario} />
 
-      <Text>Total:</Text>
-      <TextInput style={styles.input} value={total} onChangeText={setTotal} />
+          <Text style={styles.label}>Total:</Text>
+          <TextInput style={styles.input} value={total} onChangeText={setTotal} />
 
-      <TouchableOpacity style={styles.button} onPress={salvarProduto}>
-        <Text style={styles.btnText}>Salvar Alterações</Text>
-      </TouchableOpacity>
-    </View>
+          <TouchableOpacity style={styles.button} onPress={salvarProduto}>
+            <Text style={styles.btnText}>Salvar Alterações</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20 },
-  input: { borderWidth: 1, padding: 10, marginVertical: 10 },
-  button: { backgroundColor: "blue", padding: 15, marginTop: 20, borderRadius: 5 },
-  btnText: { color: "#fff", fontWeight: "bold", textAlign: "center" },
+  container: {
+    flex: 1,
+  },
+  header: {
+    paddingTop: 50,
+    backgroundColor: "#fff",
+    paddingBottom: 50,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+  },
+  forms: {
+    flex: 1,
+    paddingTop: 50,
+    padding: 10,
+  },
+  textheader: {
+    fontSize: 20,
+    color: "#000",
+    textTransform: "uppercase",
+    textAlign: "center",
+    fontWeight: "bold"
+  },
+  input: {
+    borderWidth: 1,
+    padding: 10,
+    marginVertical: 10,
+    backgroundColor: "gray",
+    borderColor: "#fff",
+    borderRadius: 8,
+
+  },
+  label: {
+    fontSize: 18,
+    color: "#fff"
+  },
+  button: {
+    backgroundColor: "#fff",
+    padding: 15,
+    marginTop: 20,
+    borderRadius: 5
+  },
+  btnText: {
+    color: "#000",
+    fontWeight: "bold",
+    textAlign: "center",
+    textTransform: "uppercase",
+
+  },
 });
